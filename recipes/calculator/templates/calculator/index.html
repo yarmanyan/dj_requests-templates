@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рецепт: {{ dish_name }}</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: #f9f9f9;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+        }
+        .servings-info {
+            background: #ecf0f1;
+            padding: 10px 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            color: #2c3e50;
+        }
+        .ingredient-list {
+            list-style: none;
+            padding: 0;
+        }
+        .ingredient-list li {
+            padding: 10px 15px;
+            margin: 5px 0;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+            display: flex;
+            justify-content: space-between;
+            font-size: 16px;
+        }
+        .ingredient-list li:nth-child(even) {
+            background: #eef2f7;
+        }
+        .ingredient-name {
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .ingredient-amount {
+            font-weight: 600;
+            color: #2980b9;
+        }
+        .no-recipe {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        .hint {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fef9e7;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #7f8c8d;
+            border: 1px solid #f1c40f;
+        }
+        .hint code {
+            background: #2c3e50;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🍳 Рецепт: {{ dish_name|capfirst }}</h1>
+
+        <div class="servings-info">
+            <strong>Количество порций:</strong> {{ servings }}
+            {% if servings > 1 %}
+                <span style="color: #27ae60; margin-left: 10px;">✓ Увеличено в {{ servings }} раз</span>
+            {% endif %}
+        </div>
+
+        <h3>📋 Ингредиенты:</h3>
+
+        {% if recipe %}
+            <ul class="ingredient-list">
+                {% for ingredient, amount in recipe.items %}
+                    <li>
+                        <span class="ingredient-name">{{ ingredient }}</span>
+                        <span class="ingredient-amount">{{ amount }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p class="no-recipe">❌ Рецепт не найден</p>
+        {% endif %}
+
+        <div class="hint">
+            💡 <strong>Совет:</strong> Чтобы изменить количество порций, добавьте параметр
+            <code>?servings=N</code> к URL.<br>
+            Пример: <code>/omlet/?servings=4</code>
+        </div>
+    </div>
+</body>
+</html>
